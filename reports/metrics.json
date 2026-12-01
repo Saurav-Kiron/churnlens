@@ -1,0 +1,91 @@
+{
+  "source": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+  "dataset_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "python": "3.13.17",
+  "sklearn": "1.9.1",
+  "seed": 42,
+  "features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "selected_model": "random_forest",
+  "threshold": 0.16,
+  "validation_f2": 0.7406602953953084,
+  "model_selection": "3-fold stratified train-only CV by average precision",
+  "threshold_selection": "Validation-only F2 maximum over 0.05 to 0.95 in 0.01 steps",
+  "rows": {
+    "all": 7043,
+    "train": 4225,
+    "validation": 1409,
+    "test": 1409
+  },
+  "churn_prevalence": {
+    "train": 0.26532544378698225,
+    "validation": 0.2654364797728886,
+    "test": 0.2654364797728886
+  },
+  "cross_validation": {
+    "logistic_regression": {
+      "mean_cv_average_precision": 0.6649304365019909,
+      "params": {
+        "model__C": 1.0
+      }
+    },
+    "random_forest": {
+      "mean_cv_average_precision": 0.6744587183741858,
+      "params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 15
+      }
+    }
+  },
+  "test": {
+    "roc_auc": 0.8441073135446536,
+    "average_precision": 0.6519063190515316,
+    "accuracy": 0.6628814762242725,
+    "precision": 0.4356687898089172,
+    "recall": 0.9144385026737968,
+    "f1": 0.5901639344262295,
+    "f2": 0.7496711968434897,
+    "brier_score": 0.13619850483564805,
+    "confusion_matrix_tn_fp_fn_tp": [
+      592,
+      443,
+      32,
+      342
+    ]
+  },
+  "baseline_test": {
+    "roc_auc": 0.5,
+    "average_precision": 0.2654364797728886,
+    "accuracy": 0.7345635202271115,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f2": 0.0,
+    "brier_score": 0.19497996730765563,
+    "confusion_matrix_tn_fp_fn_tp": [
+      1035,
+      0,
+      374,
+      0
+    ]
+  }
+}
